@@ -1,0 +1,169 @@
+* { box-sizing: border-box; }
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --accent: #fbbf24;
+  --accent-2: #f59e0b;
+  --good: #34d399;
+  --bad: #f87171;
+}
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  /* Garden background support via CSS var */
+  --garden-url: none;
+  background:
+    linear-gradient(0deg, rgba(0,0,0,.25), rgba(0,0,0,.25)),
+    var(--garden-url),
+    radial-gradient(1200px 600px at 80% -10%, #1f2937 0%, var(--bg) 40%),
+    radial-gradient(800px 400px at -10% 100%, #1e293b 0%, var(--bg) 60%),
+    var(--bg);
+  background-size: cover, cover, auto, auto, auto;
+  background-position: center center, center center, center, center, center;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+}
+
+.app-header, .app-footer { text-align: center; }
+.app-header { padding: 24px 16px 8px; }
+.app-header h1 { margin: 0; font-weight: 800; letter-spacing: .5px; }
+.app-header .tagline { margin: 6px 0 0; color: var(--muted); }
+.paws { filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)); }
+
+.app { max-width: 920px; margin: 0 auto; padding: 16px; }
+
+.avatar {
+  margin: 18px auto;
+  width: 240px; height: 240px;
+  display: grid; place-items: center;
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 20px;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+.tara { width: 70%; height: auto; }
+.lottie-container { position: absolute; inset: 0; }
+.dog-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 20px; }
+.avatar.speaking { box-shadow: 0 10px 40px rgba(0,0,0,.35), 0 0 0 6px rgba(245, 158, 11, .25), inset 0 1px 0 rgba(255,255,255,.06); }
+
+/* Talking Tom-like animations */
+/* Use transform-box for SVG parts */
+.avatar .tail, .avatar .head, .avatar .ear-left, .avatar .ear-right, .avatar .eyes, .avatar .jaw, .avatar .body { transform-box: fill-box; transform-origin: center; }
+
+/* Idle (Cute mode) */
+.avatar.cute .ear-left { animation: ear-wiggle-left 3.5s ease-in-out infinite; }
+.avatar.cute .ear-right { animation: ear-wiggle-right 3.5s ease-in-out infinite; }
+.avatar.cute .eyes { animation: blink 5s ease-in-out infinite; }
+
+/* Speaking (Cute mode) */
+.avatar.cute.speaking .tail { animation: wag 0.9s ease-in-out infinite; }
+.avatar.cute.speaking .head { animation: bob 1.2s ease-in-out infinite; }
+.avatar.cute .body { animation: breathe 5s ease-in-out infinite; }
+.avatar.cute.speaking .jaw { animation: jaw 0.22s ease-in-out infinite; }
+
+@keyframes wag {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(12deg); }
+  50% { transform: rotate(0deg); }
+  75% { transform: rotate(-12deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2.5px); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scaleY(1.02) translateY(1px); }
+}
+
+@keyframes jaw {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(1.2px); }
+}
+
+@keyframes ear-wiggle-left {
+  0%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(-6deg); }
+  20% { transform: rotate(0deg); }
+}
+
+@keyframes ear-wiggle-right {
+  0%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(6deg); }
+  20% { transform: rotate(0deg); }
+}
+
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.05); }
+}
+
+.mouth-wave {
+  position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+  width: 120px; height: 14px;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.25), rgba(0,0,0,0));
+  opacity: 0; pointer-events: none;
+}
+.mouth-wave.speaking { animation: speak 700ms ease-in-out infinite; opacity: 1; }
+@keyframes speak { 0%, 100% { transform: translateX(-50%) scaleX(1); } 50% { transform: translateX(-50%) scaleX(1.3); } }
+
+.controls {
+  margin: 18px auto 8px; padding: 16px;
+  background: var(--card); border: 1px solid rgba(255,255,255,.08); border-radius: 14px;
+  display: grid; gap: 12px;
+}
+.primary { display: flex; gap: 10px; justify-content: center; }
+.toggles { display: flex; gap: 16px; justify-content: center; color: var(--muted); }
+.sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.sliders label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+
+.btn {
+  cursor: pointer; padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12);
+  background: linear-gradient(180deg, #fcd34d, #f59e0b);
+  color: #1f2937; font-weight: 700; letter-spacing: .25px;
+  box-shadow: 0 8px 24px rgba(245, 158, 11, .35), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-secondary { background: linear-gradient(180deg, #e5e7eb, #cbd5e1); box-shadow: 0 8px 24px rgba(148,163,184,.25); }
+
+.status { margin-top: 8px; display: grid; gap: 12px; }
+.badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.badge { padding: 6px 10px; border-radius: 100px; font-size: 12px; color: #0b1220; background: #cbd5e1; }
+.badge.good { background: #86efac; }
+.badge.busy { background: #fde68a; }
+.badge.error { background: #fca5a5; }
+
+.transcripts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.transcripts h3 { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+.bubble {
+  min-height: 48px;
+  padding: 12px 14px; border: 1px solid rgba(255,255,255,.08); border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+}
+.bubble-tara { border-color: rgba(245, 158, 11, .35); box-shadow: inset 0 0 0 1px rgba(245, 158, 11, .25); }
+
+.app-footer { margin: 18px 0 28px; color: var(--muted); }
+
+/* Upload controls & photo */
+.upload { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.file-label { display: flex; gap: 8px; align-items: center; color: var(--muted); }
+.tara-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  border-radius: 20px; /* match avatar container */
+}
+.lottie-loader { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+.media-controls { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+
+@media (max-width: 720px) {
+  .transcripts { grid-template-columns: 1fr; }
+  .avatar { width: 200px; height: 200px; }
+}

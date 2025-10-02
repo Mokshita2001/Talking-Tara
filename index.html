@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Talking Tara 🐶</title>
+  <meta name="description" content="Talking Tara – a golden doodle that repeats what you say using your mic." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Talking Tara <span class="paws">🐾</span></h1>
+    <p class="tagline">Say something and Tara will repeat it!</p>
+  </header>
+
+  <main class="app">
+    <section class="avatar" aria-label="Tara the Ghibli-style golden doodle puppy">
+      <!-- Cute little puppy (bitmoji-style) -->
+      <svg class="tara" viewBox="0 0 260 200" role="img" aria-label="Cute golden doodle puppy">
+        <defs>
+          <radialGradient id="brownFur" cx="50%" cy="40%" r="70%">
+            <stop offset="0%" stop-color="#f0c48a"/>
+            <stop offset="100%" stop-color="#b97b3e"/>
+          </radialGradient>
+        </defs>
+        <!-- Simple sitting pup: head + body to feel bitmoji-like -->
+        <!-- Body (sitting) -->
+        <ellipse cx="150" cy="130" rx="70" ry="40" fill="url(#brownFur)" />
+        <!-- Paws -->
+        <g fill="#e7b57d">
+          <ellipse cx="120" cy="160" rx="18" ry="10" />
+          <ellipse cx="180" cy="160" rx="18" ry="10" />
+        </g>
+        <!-- Head -->
+        <circle cx="90" cy="95" r="40" fill="url(#brownFur)" />
+        <!-- Floppy ears -->
+        <ellipse cx="62" cy="98" rx="16" ry="24" fill="#b97b3e" />
+        <ellipse cx="118" cy="98" rx="16" ry="24" fill="#b97b3e" />
+        <!-- Face -->
+        <ellipse cx="90" cy="110" rx="26" ry="16" fill="#e7b57d" />
+        <circle cx="78" cy="90" r="6" fill="#1e1e1e" />
+        <circle cx="102" cy="90" r="6" fill="#1e1e1e" />
+        <circle cx="90" cy="104" r="3.5" fill="#1e1e1e" />
+        <path d="M76 116c9 7 19 7 28 0" stroke="#1e1e1e" stroke-width="3" fill="none" stroke-linecap="round" />
+      </svg>
+      <div class="mouth-wave" aria-hidden="true"></div>
+    </section>
+
+    <section class="controls">
+      <div class="primary">
+        <button id="startBtn" class="btn">Start Listening</button>
+        <button id="stopBtn" class="btn btn-secondary" disabled>Stop</button>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="echoMode" checked /> Echo mode</label>
+      </div>
+      <div class="sliders">
+        <label>Language
+          <select id="langSelect">
+            <option value="te-IN" selected>Telugu (te-IN)</option>
+            <option value="en-US">English (en-US)</option>
+            <option value="hi-IN">Hindi (hi-IN)</option>
+            <option value="ta-IN">Tamil (ta-IN)</option>
+            <option value="kn-IN">Kannada (kn-IN)</option>
+            <option value="mr-IN">Marathi (mr-IN)</option>
+            <option value="ml-IN">Malayalam (ml-IN)</option>
+            <option value="bn-IN">Bengali (bn-IN)</option>
+            <option value="ur-IN">Urdu (ur-IN)</option>
+            <option value="fr-FR">French (fr-FR)</option>
+            <option value="es-ES">Spanish (es-ES)</option>
+          </select>
+        </label>
+        <label>Voice <select id="voiceSelect"></select></label>
+      </div>
+      <div class="media-controls">
+        <label class="file-label">Garden URL
+          <input type="url" id="gardenUrl" placeholder="https://.../garden.jpg" />
+        </label>
+        <button id="applyGardenBtn" class="btn btn-secondary" type="button">Apply Garden</button>
+      </div>
+    </section>
+
+    <section class="status">
+      <div class="badges">
+        <span id="micStatus" class="badge">Mic: idle</span>
+        <span id="taraStatus" class="badge">Tara: quiet</span>
+      </div>
+      <div class="transcripts">
+        <div>
+          <h3>You said</h3>
+          <p id="youSaid" class="bubble"></p>
+        </div>
+        <div>
+          <h3>Tara says</h3>
+          <p id="taraSaid" class="bubble bubble-tara"></p>
+        </div>
+      </div>
+    </section>
+
+    <noscript>
+      Please enable JavaScript to play Talking Tara.
+    </noscript>
+  </main>
+
+  <footer class="app-footer">
+    <small>Tip: Works best in Chrome/Edge with microphone permission enabled.</small>
+  </footer>
+  <!-- Lottie animation library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" integrity="sha512-Q4d8oWk6rUQmKp6r0k0YI5CpnjvQd7lF4Gg0u1p4rKkR9qkK7Qyqk6Ue4yB8l+2pW3ZxGfH7D1+uT+9o5r7gFg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="script.js"></script>
+</body>
+</html>
